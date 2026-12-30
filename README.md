@@ -4,7 +4,7 @@ Página que apresenta e vende o Painel de Reels. É HTML, CSS e JavaScript puros
 
 **No ar:** https://calazansgr.github.io/painel-reels-vendas/
 
-O organizador de links (calazans.pro) é outro projeto: "Quero o painel" vai direto ao checkout e "Ver como funciona" traz a pessoa para cá.
+O organizador de links (calazans.pro) é outro projeto: o botão "Quero o painel" de lá traz a pessoa para cá, e daqui ela vai ao checkout.
 
 | Projeto | O que é |
 | --- | --- |
