@@ -4,7 +4,7 @@ Página que apresenta e vende o Painel de Reels. É HTML, CSS e JavaScript puros
 
 **No ar:** https://calazansgr.github.io/painel-reels-vendas/
 
-O organizador de links do @calazans.ia será outro projeto. O botão "Quero o painel" dele vai trazer a pessoa para cá.
+O organizador de links (calazans.pro) é outro projeto: "Quero o painel" vai direto ao checkout e "Ver como funciona" traz a pessoa para cá.
 
 | Projeto | O que é |
 | --- | --- |
@@ -26,7 +26,7 @@ O organizador de links do @calazans.ia será outro projeto. O botão "Quero o pa
 
 ## Mudanças comuns
 
-- **Link do botão "Quero o painel":** troque `COMPRAR`, no começo de `painel.js`. Hoje ele abre o WhatsApp.
+- **Link do botão "Quero o painel":** troque `COMPRAR`, no começo de `painel.js`. Hoje ele abre o checkout da Kiwify.
 - **Aparecer no Google:** apague a linha `noindex` de `index.html`.
 
 ## Ver no computador

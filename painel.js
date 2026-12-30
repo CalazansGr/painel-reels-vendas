@@ -1,6 +1,6 @@
 /* Página de venda do Painel de Reels.
-   Para onde vai o botão de compra: troque COMPRAR pelo link do checkout quando ele existir. */
-const COMPRAR = 'https://wa.me/5521976352321?text=' + encodeURIComponent('Oi! Vi a página do Painel de Reels e quero saber como comprar.');
+   Para onde vai o botão de compra: COMPRAR é o checkout da Kiwify. */
+const COMPRAR = 'https://pay.kiwify.com.br/inxu0uZ?utm_source=pagina-de-vendas';
 
 (() => {
   'use strict';
