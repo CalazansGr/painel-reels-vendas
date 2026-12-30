@@ -1,26 +1,32 @@
-# Site do @calazans.ia
+# Painel de Reels: página de vendas
 
-Página de links da bio e página de venda do Painel de Reels. É HTML, CSS e JavaScript puros: não precisa instalar nada.
+Página que apresenta e vende o Painel de Reels. É HTML, CSS e JavaScript puros: não precisa instalar nada.
 
-**No ar:** https://calazansgr.github.io/calazans-links/painel/
+**No ar:** https://calazansgr.github.io/painel-reels-vendas/
 
-## O que tem em cada pasta
+O organizador de links do @calazans.ia será outro projeto. O botão "Quero o painel" dele vai trazer a pessoa para cá.
+
+| Projeto | O que é |
+| --- | --- |
+| **painel-reels-vendas** (este) | Página de vendas |
+| [painel-reels](https://github.com/CalazansGr/painel-reels) | O produto |
+
+## O que tem em cada lugar
 
 | Caminho | O que é |
 | --- | --- |
-| `index.html` | Entrada do site. Por enquanto leva direto para o painel; vai virar o organizador de links. |
-| `painel/index.html` | Textos da página do painel |
-| `painel/estilo.css` | Cores, letras, iPhone e Mac |
-| `painel/painel.js` | Animações, editor, troca de fundo e vozes |
-| `painel/midia/eu/` | Gravação bruta, vídeo pronto e vídeo com o fundo recortado |
-| `painel/midia/estilos/` | Vídeos do mural de estilos |
-| `painel/midia/vozes/` | Amostras das vozes |
-| `painel/midia/telas/` | Tela do painel que aparece no Mac |
+| `index.html` | Textos da página |
+| `estilo.css` | Cores, letras, iPhone e Mac |
+| `painel.js` | Animações, editor, troca de fundo e vozes |
+| `midia/eu/` | Gravação bruta, vídeo pronto e vídeo com o fundo recortado |
+| `midia/estilos/` | Vídeos do mural de estilos |
+| `midia/vozes/` | Amostras das vozes |
+| `midia/telas/` | Tela do painel que aparece no Mac |
 
 ## Mudanças comuns
 
-- **Link do botão "Quero o painel":** troque `COMPRAR`, no começo de `painel/painel.js`.
-- **Aparecer no Google:** apague a linha `noindex` de `index.html` e de `painel/index.html`.
+- **Link do botão "Quero o painel":** troque `COMPRAR`, no começo de `painel.js`. Hoje ele abre o WhatsApp.
+- **Aparecer no Google:** apague a linha `noindex` de `index.html`.
 
 ## Ver no computador
 
@@ -28,12 +34,4 @@ Página de links da bio e página de venda do Painel de Reels. É HTML, CSS e Ja
 python -m http.server 8780
 ```
 
-Depois abra http://localhost:8780/painel/. Abrindo o arquivo direto, a troca de fundo não funciona.
-
-## Situação
-
-- [x] Página de venda do painel
-- [ ] Organizador de links
-- [ ] Mentoria
-- [ ] Contato
-- [ ] Produtos grátis
+Depois abra http://localhost:8780/. Abrindo o arquivo direto, a troca de fundo não funciona.
