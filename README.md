@@ -16,6 +16,7 @@ O organizador de links do @calazans.ia será outro projeto. O botão "Quero o pa
 | Caminho | O que é |
 | --- | --- |
 | `index.html` | Textos da página |
+| `baixar.html` | Para quem já pagou: cria a senha, baixa e vê como instalar. O acesso é conferido no projeto `painel-reels-acesso` |
 | `estilo.css` | Cores, letras, iPhone e Mac |
 | `painel.js` | Animações, editor, troca de fundo e vozes |
 | `midia/eu/` | Gravação bruta, vídeo pronto e vídeo com o fundo recortado |

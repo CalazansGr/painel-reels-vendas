@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- Para onde a Kiwify manda quem pagou: criar a senha, baixar e instalar. Quem decide se pode baixar é o servidor (projeto painel-reels-acesso). -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baixar o Painel de Reels</title>
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%23ff6a1a'/%3E%3Cpath d='M7 9h9M7 14h14M7 19h6M19 6.5v5M16 16.5v5' stroke='%23160700' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+  .bx{max-width:460px;margin:0 auto;padding:clamp(104px,17vh,170px) 20px 80px}
+  .bx h1{font-size:clamp(2.4rem,9vw,3.5rem)}
+  .bx .sub{color:var(--suave);margin-top:16px}
+  .bx form,.bx .baixa{margin-top:30px;padding:26px;border-radius:28px;background:var(--sup);display:grid;gap:18px}
+  .bx label{display:grid;gap:8px;font-weight:600}
+  .bx input{font:inherit;color:inherit;width:100%;min-height:52px;padding:0 16px;border:1px solid var(--linha);border-radius:14px;background:#000}
+  .bx .bt{width:100%}.bx .bt:disabled{opacity:.55;cursor:wait;transform:none}
+  .bx .erro{color:#ff8a80}.bx .erro:empty{display:none}
+  .bx .troca{display:block;margin:12px auto 0;min-height:48px;padding:0 14px;color:var(--suave);text-decoration:underline;text-underline-offset:4px}.bx .troca:hover{color:var(--tinta)}
+  .bx ol{counter-reset:n;margin-top:36px;display:grid;gap:22px}
+  .bx li{counter-increment:n;display:grid;grid-template-columns:36px 1fr;gap:14px}
+  .bx li::before{content:counter(n);width:36px;height:36px;border-radius:50%;background:var(--sup2);color:var(--laranja);font-weight:700;display:grid;place-items:center}
+  .bx li p{color:var(--suave)}.bx li a{color:var(--tinta);text-decoration:underline;text-underline-offset:3px}
+  .bx .cel{display:none;color:var(--suave)}@media (max-width:700px){.bx .cel{display:block}}
+  .bx .ajuda{margin-top:44px;color:var(--suave);font-size:.9375rem}.bx .ajuda a{color:var(--tinta);text-decoration:underline;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header class="topo"><a class="marca" href="./"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#ff6a1a"/><path d="M7 9h9M7 14h14M7 19h6M19 6.500v5M16 16.500v5" stroke="#160700" stroke-width="2.400" stroke-linecap="round"/></svg>Painel de Reels</a></header>
+<main class="bx"><div id="passo"></div><p class="ajuda">Precisa de ajuda? Escreva para <a href="mailto:contato@calazans.pro">contato@calazans.pro</a>.</p></main>
+<noscript><p style="padding:120px 20px">Ligue o JavaScript do navegador para baixar o painel.</p></noscript>
+<script>
+(() => {
+  'use strict';
+  const URL_ = 'https://zspjpcjrrzxxsfilvdbr.supabase.co', CHAVE = 'sb_publishable__JLEF2GnkgWXgIw5k3hsUg_QtnlZ3Uc'; /* chave pública */
+  const ARQUIVO = 'painel-de-reels.zip', r = document.getElementById('passo'), $ = (s) => r.querySelector(s);
+  const TEXTOS = {
+    invalid_credentials: 'E-mail ou senha não conferem. Se é a primeira vez, crie a sua senha.',
+    otp_expired: 'Código errado ou vencido. Confira ou peça outro.',
+    weak_password: 'Senha fraca. Use pelo menos 8 letras e números.',
+    same_password: 'Essa já é a sua senha. Volte e entre com ela.'
+  };
+  async function falar(caminho, corpo, token, metodo = 'POST') {
+    let x;
+    try { x = await fetch(URL_ + caminho, { method: metodo, headers: { apikey: CHAVE, 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(corpo) }); } catch (e) { throw new Error('Sem internet. Confira a conexão e tente de novo.'); }
+    const d = await x.json().catch(() => null);
+    if (x.ok) return d;
+    throw new Error(x.status === 429 ? 'Muitos pedidos seguidos. Espere um minuto e tente de novo.' : (d && TEXTOS[d.error_code]) || 'Não deu certo. Tente de novo em instantes.');
+  }
+  const T = {
+    email: ['Crie a sua senha', 'Mandamos um código para o e-mail que você usou na compra.', '<label>E-mail da compra<input id="e" type="email" autocomplete="username"></label>', 'Mandar o código', 'Já tenho senha', 'entrar'],
+    codigo: ['Confira o seu e-mail', 'O código chega em instantes. Acabou de comprar e não chegou? Olhe o spam, espere um minuto e peça outro.', '<label>Código<input id="c" type="text" inputmode="numeric" autocomplete="one-time-code"></label><label>Senha nova<input id="s" type="password" autocomplete="new-password"></label>', 'Salvar e continuar', 'Pedir outro código', 'email'],
+    entrar: ['Baixe o seu painel', 'Entre com o e-mail da compra.', '<label>E-mail<input id="e" type="email" autocomplete="username"></label><label>Senha<input id="s" type="password" autocomplete="current-password"></label>', 'Entrar', 'Primeiro acesso ou esqueci a senha', 'email'],
+    sem: ['Sem compra ativa', 'Não achamos uma compra ativa neste e-mail. Se você comprou com outro, entre com ele. Pix e cartão liberam em instantes; boleto, quando o banco confirmar.', '', 'Tentar com outro e-mail', '', '']
+  };
+  function pronto(token) {
+    r.innerHTML = `<h1 tabindex="-1">Tudo certo. Pode baixar.</h1><div class="baixa"><button class="bt" type="button">Baixar o painel</button><p class="cel">Está no celular? Abra esta página no computador: é lá que o painel funciona.</p><p class="erro" role="alert"></p></div>
+      <ol><li><div><h3>Extraia a pasta</h3><p>Clique com o botão direito no arquivo baixado e escolha Extrair tudo. Guarde a pasta onde você não vá apagar.</p></div></li>
+      <li><div><h3>Abra no Claude</h3><p>No <a href="https://claude.com/download" target="_blank" rel="noopener">aplicativo do Claude</a>, entre na aba Code e escolha a pasta Painel de Reels.</p></div></li>
+      <li><div><h3>Escreva começar</h3><p>O Claude instala o que falta e guia você, um clique por vez.</p></div></li>
+      <li><div><h3>Entre no painel</h3><p>Use este mesmo e-mail e a senha que você criou.</p></div></li></ol>`;
+    $('h1').focus();
+    const b = $('.bt');
+    b.addEventListener('click', async () => {
+      $('.erro').textContent = ''; b.disabled = true;
+      try { const d = await falar(`/storage/v1/object/sign/painel/${ARQUIVO}`, { expiresIn: 120 }, token); location.href = `${URL_}/storage/v1${d.signedURL}&download=${encodeURIComponent('Painel de Reels.zip')}`; b.textContent = 'Baixar de novo'; } catch (e) { $('.erro').textContent = e.message; } finally { b.disabled = false; }
+    });
+  }
+  function abrir(passo, email = '') {
+    const t = T[passo]; let token = null;
+    r.innerHTML = `<h1>${t[0]}</h1><p class="sub">${t[1]}</p><form novalidate>${t[2]}<p class="erro" role="alert"></p><button class="bt">${t[3]}</button></form>${t[4] ? `<button type="button" class="troca">${t[4]}</button>` : ''}`;
+    const f = $('form'), b = $('form .bt'), v = (s) => ($(s) ? $(s).value.trim() : ''), erro = (x) => { $('.erro').textContent = x; };
+    if ($('#e')) $('#e').value = email;
+    if ($('.troca')) $('.troca').addEventListener('click', () => abrir(t[5], v('#e') || email));
+    ([...r.querySelectorAll('input')].find((c) => !c.value) || b).focus({ preventScroll: true });
+    f.addEventListener('submit', async (ev) => {
+      ev.preventDefault(); erro('');
+      if (passo === 'sem') return abrir('entrar');
+      const m = v('#e') || email, senha = $('#s') ? $('#s').value : '';
+      if (!/^\S+@\S+$/.test(m)) return erro('Escreva o e-mail da compra.');
+      if (passo === 'entrar' && !senha) return erro('Escreva a senha.');
+      if (passo === 'codigo' && !v('#c')) return erro('Escreva o código que chegou no e-mail.');
+      if (passo === 'codigo' && senha.length < 8) return erro('A senha precisa de pelo menos 8 caracteres.');
+      b.disabled = true;
+      try {
+        if (passo === 'email') { await falar('/auth/v1/recover', { email: m }); return abrir('codigo', m); }
+        if (passo === 'entrar') token = (await falar('/auth/v1/token?grant_type=password', { email: m, password: senha })).access_token;
+        else { /* o código vale uma vez: se só a senha for recusada, a segunda tentativa usa a mesma entrada */
+          token = token || (await falar('/auth/v1/verify', { type: 'recovery', email: m, token: v('#c').replace(/\s/g, '') })).access_token;
+          await falar('/auth/v1/user', { password: senha }, token, 'PUT');
+        }
+        /* pr_tem_acesso só confere; o último uso é marcado quando a pessoa abre o painel */
+        await falar('/rest/v1/rpc/pr_tem_acesso', {}, token) === true ? pronto(token) : abrir('sem');
+      } catch (e) { erro(e.message); } finally { b.disabled = false; }
+    });
+  }
+  abrir('email');
+})();
+</script>
+</body>
+</html>
